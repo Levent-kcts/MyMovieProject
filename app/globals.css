@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Arka plan gradyanı için renkler */
+  --bg-top: #000000;      /* Tam siyah */
+  --bg-bottom: #262626;   /* Aşağı doğru açılan koyu gri/füme */
+  
+  --text-main: #f8fafc;
+  --bg-secondary: #1e293b;
+  --accent-color: #f97316;
+}
+
+body {
+  /* Gradyan arka plan */
+  background: linear-gradient(to bottom, var(--bg-top), var(--bg-bottom));
+  background-attachment: fixed; /* Sayfa uzun olsa bile gradyan sabit kalır */
+  color: var(--text-main);
+  font-family: system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  margin: 0;
+}
+
+/* Kaydırma Çubuğu (Scrollbar) Özel Tasarımı */
+::-webkit-scrollbar {
+  width: 8px; /* Çubuğun kalınlığı */
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary); /* Arka planı koyu lacivert */
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #4b5563; /* Çubuğun kendisi gri */
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-color); /* Üzerine gelince vurgu rengimiz (Turuncu) olsun */
+}

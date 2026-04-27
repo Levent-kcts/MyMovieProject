@@ -1,0 +1,47 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql" // veya sende neyse (örn: sqlite)
+  url      = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// Kullanıcılar Tablosu
+model User {
+  id        String     @id @default(uuid())
+  email     String     @unique
+  name      String?    
+  password  String     
+  createdAt DateTime @default(now())
+  favorites Favorite[] 
+  watched   WatchedFilm[] // YENİ: Kullanıcının izlediği filmlerle bağlantısı
+}
+
+// Favori Filmler Tablosu
+model Favorite {
+  id         String   @id @default(uuid())
+  userEmail  String   
+  user       User     @relation(fields: [userEmail], references: [email])
+  movieId    String   
+  title      String   
+  posterPath String?  
+  createdAt  DateTime @default(now())
+
+  @@unique([userEmail, movieId]) 
+}
+
+// YENİ: İzlenen Filmler Tablosu (WhatsApp Tarzı)
+model WatchedFilm {
+  id         String   @id @default(uuid())
+  userEmail  String   // Hangi kullanıcının izlediğini e-posta ile anlıyoruz
+  user       User     @relation(fields: [userEmail], references: [email])
+  movieId    String   // TMDB'deki Film ID'si
+  title      String   // Filmin Adı
+  posterPath String?  // Filmin Afişi
+  createdAt  DateTime @default(now())
+
+  // ÖNEMLİ KURAL: Bir kullanıcı aynı filmi iki kere "izlendi" olarak işaretleyemez!
+@@unique([userEmail, movieId]) 
+}
